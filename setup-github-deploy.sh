@@ -32,14 +32,31 @@ if [[ ! "$repo_id" =~ ^[0-9]+$ || ! "$owner_id" =~ ^[0-9]+$ ]]; then
   exit 1
 fi
 
+bind_deployer_role() {
+  local output status delay
+  for delay in 2 4 8 16 32 32 0; do
+    if output="$("$@" 2>&1)"; then
+      return 0
+    else
+      status=$?
+    fi
+    if [[ "$output" != *"Service account $deployer does not exist"* || "$delay" == 0 ]]; then
+      printf '%s\n' "$output" >&2
+      return "$status"
+    fi
+    printf 'Waiting %ss for the deployer service account to propagate...\n' "$delay" >&2
+    sleep "$delay"
+  done
+}
+
 gcloud iam service-accounts describe "$deployer" --project="$project" >/dev/null 2>&1 ||
   gcloud iam service-accounts create "$deployer_id" --project="$project"
 for role in roles/run.sourceDeveloper roles/serviceusage.serviceUsageConsumer; do
-  gcloud projects add-iam-policy-binding "$project" --member="serviceAccount:$deployer" \
+  bind_deployer_role gcloud projects add-iam-policy-binding "$project" --member="serviceAccount:$deployer" \
     --role="$role" --condition=None --quiet >/dev/null
 done
 for account in plantshop-hook plantshop-builder; do
-  gcloud iam service-accounts add-iam-policy-binding "$account@$project.iam.gserviceaccount.com" \
+  bind_deployer_role gcloud iam service-accounts add-iam-policy-binding "$account@$project.iam.gserviceaccount.com" \
     --project="$project" --member="serviceAccount:$deployer" --role=roles/iam.serviceAccountUser \
     --quiet >/dev/null
 done

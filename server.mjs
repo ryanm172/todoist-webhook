@@ -74,7 +74,7 @@ function respond(response, status, message) {
 export function webhookServer(config, docs = docsClient(config)) {
   return createServer(async (request, response) => {
     const path = request.url?.split('?', 1)[0];
-    if (request.method === 'GET' && path === '/healthz') return respond(response, 200, 'ok');
+    if (request.method === 'GET' && path === '/health') return respond(response, 200, 'ok');
     if (request.method === 'GET' && path === '/todoist/oauth-return') {
       return respond(response, 200, 'Return to your Cloud Shell and follow the authorization prompt.');
     }

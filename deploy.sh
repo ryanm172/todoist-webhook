@@ -60,5 +60,5 @@ gcloud run deploy "$service" --project="$project_id" --region="$region" --source
 
 service_url="$(gcloud run services describe "$service" --project="$project_id" --region="$region" \
   --format='value(status.url)')"
-curl --fail --silent --show-error --retry 4 "$service_url/healthz" >/dev/null
+curl --fail --silent --show-error --retry 4 "$service_url/health" >/dev/null
 printf '\nDev Blog editor: %s\nTodoist webhook URL: %s/todoist/webhook\n' "$writer_email" "$service_url"

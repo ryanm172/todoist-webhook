@@ -1,10 +1,10 @@
 # PlantShop completion webhook
 
-A Todoist completion writes a bullet into the matching Eastern-time date in Dev Blog Tab 2. The service uses the existing PlantShop project and tab IDs in deploy.sh.
+A Todoist completion writes a bullet into the matching Eastern-time date in Dev Blog Tab 2. The service reads the Todoist project and Google Docs tab IDs from its Cloud Run configuration.
 
 ## Deploy
 
-1. Use a Google Cloud project with billing enabled and open Cloud Shell in that project. Upload and unzip this package there.
+1. Use a Google Cloud project with billing enabled and open Cloud Shell in that project. Clone this repository there.
 2. Create a personal app in the [Todoist App Management Console](https://app.todoist.com/app/settings/integrations/app-management). Set the OAuth redirect URL to `https://localhost/plantshop-todoist`. Keep the Client ID and Client Secret in the console.
 3. Set `DEV_BLOG_ID`, `DEV_BLOG_TAB`, and `TODOIST_PROJECT_ID` in your Cloud Shell environment before running `bash deploy.sh YOUR_PROJECT_ID`. Paste the Client Secret only at the hidden prompt. The script stores it in Secret Manager, sets up service accounts and deploys the Cloud Run service. The project must allow an HTTPS endpoint so Todoist can reach it. The service verifies the Todoist signature before processing.
 4. Add the printed **Dev Blog editor** email as an editor of your Google Doc. Google shares the entire document with the account. The webhook writes to the configured tab.

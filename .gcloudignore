@@ -1,0 +1,11 @@
+.gcloudignore
+.git
+node_modules/
+*.test.mjs
+deploy.sh
+authorize.py
+README.md
+.github/
+.gitignore
+gha-creds-*.json
+setup-github-deploy.sh

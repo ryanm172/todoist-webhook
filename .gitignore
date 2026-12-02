@@ -1,0 +1,5 @@
+node_modules/
+.env
+.env.*
+gha-creds-*.json
+__pycache__/
